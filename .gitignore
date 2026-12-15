@@ -1,0 +1,13 @@
+dist/
+.pagely-preview/
+demo-out/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env

@@ -1,0 +1,110 @@
+{
+  "name": "pagely",
+  "version": "0.1.0",
+  "description": "Create, list and build Markdown posts for a GitHub Pages site, and get its preview URL.",
+  "transport": "stdio",
+  "command": "pagely",
+  "args": [
+    "mcp",
+    "--site",
+    "site"
+  ],
+  "env": {},
+  "tools": [
+    {
+      "name": "create_post",
+      "description": "Create a new Markdown blog post (with front matter) in the site's content/posts folder.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Post title."
+          },
+          "body": {
+            "type": "string",
+            "description": "Markdown body of the post."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tags."
+          },
+          "summary": {
+            "type": "string",
+            "description": "Optional short summary."
+          },
+          "draft": {
+            "type": "boolean",
+            "description": "Drafts are not published.",
+            "default": false
+          },
+          "date": {
+            "type": "string",
+            "description": "ISO date (YYYY-MM-DD); defaults to today."
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "list_posts",
+      "description": "List posts (newest first) with title, date, tags and path, optionally filtered by tag.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tag": {
+            "type": "string",
+            "description": "Only posts with this tag."
+          },
+          "include_drafts": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    },
+    {
+      "name": "build_site",
+      "description": "Build the site (HTML, RSS, sitemap, PWA manifest and service worker) into the output folder.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Public site URL override."
+          }
+        }
+      }
+    },
+    {
+      "name": "preview_url",
+      "description": "Build a local preview, serve it on 127.0.0.1 and return its URL plus the published GitHub Pages URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "port": {
+            "type": "integer",
+            "description": "Preferred local port (default 8000).",
+            "default": 8000
+          },
+          "start": {
+            "type": "boolean",
+            "description": "Start the preview server.",
+            "default": true
+          }
+        }
+      }
+    }
+  ],
+  "permissions": [
+    "filesystem",
+    "network"
+  ],
+  "models": [],
+  "size_mb": 1
+}

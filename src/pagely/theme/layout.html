@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{page_title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="author" content="{{author}}">
+<meta name="theme-color" content="{{theme_color}}">
+<meta name="generator" content="Pagely {{version}}">
+<link rel="canonical" href="{{canonical}}">
+<link rel="manifest" href="{{base}}/manifest.webmanifest">
+<link rel="icon" href="{{base}}/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{base}}/assets/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="{{site_title}}" href="{{base}}/rss.xml">
+<link rel="stylesheet" href="{{base}}/assets/style.css">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+{{robots}}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="{{base}}/">{{site_title}}</a>
+    <nav class="nav" aria-label="Main">{{nav}}</nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+{{content}}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© {{year}} {{site_title}} · <a href="{{base}}/rss.xml">RSS</a> ·
+    <button id="install" type="button" hidden>Install app</button>
+    <span id="net" class="net" hidden>Offline</span></p>
+  </div>
+</footer>
+<script src="{{base}}/assets/app.js" data-base="{{base}}" defer><\/script>
+</body>
+</html>
